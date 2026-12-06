@@ -1,0 +1,145 @@
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class MyCircularDeque {
+private:
+    vector<int> data;
+    int capacity;
+    int front;
+    int rear;
+    int count;
+
+public:
+    MyCircularDeque(int k) {
+        capacity = k;
+        data.resize(k);
+        front = 0;
+        rear = -1;
+        count = 0;
+    }
+
+    // Додавання елемента на початок
+    bool insertFront(int value) {
+        if (isFull()) {
+            return false;
+        }
+
+        if (isEmpty()) {
+            front = 0;
+            rear = 0;
+        }
+        else {
+            front = (front - 1 + capacity) % capacity;
+        }
+
+        data[front] = value;
+        count++;
+
+        return true;
+    }
+
+    // Додавання елемента в кінець
+    bool insertLast(int value) {
+        if (isFull()) {
+            return false;
+        }
+
+        if (isEmpty()) {
+            front = 0;
+            rear = 0;
+        }
+        else {
+            rear = (rear + 1) % capacity;
+        }
+
+        data[rear] = value;
+        count++;
+
+        return true;
+    }
+
+    // Видалення елемента з початку
+    bool deleteFront() {
+        if (isEmpty()) {
+            return false;
+        }
+
+        front = (front + 1) % capacity;
+        count--;
+
+        if (isEmpty()) {
+            front = 0;
+            rear = -1;
+        }
+
+        return true;
+    }
+
+    // Видалення елемента з кінця
+    bool deleteLast() {
+        if (isEmpty()) {
+            return false;
+        }
+
+        rear = (rear - 1 + capacity) % capacity;
+        count--;
+
+        if (isEmpty()) {
+            front = 0;
+            rear = -1;
+        }
+
+        return true;
+    }
+
+    // Отримання першого елемента
+    int getFront() {
+        if (isEmpty()) {
+            return -1;
+        }
+
+        return data[front];
+    }
+
+    // Отримання останнього елемента
+    int getRear() {
+        if (isEmpty()) {
+            return -1;
+        }
+
+        return data[rear];
+    }
+
+    // Перевірка на порожнечу
+    bool isEmpty() {
+        return count == 0;
+    }
+
+    // Перевірка на заповненість
+    bool isFull() {
+        return count == capacity;
+    }
+};
+
+int main() {
+    MyCircularDeque deque(3);
+
+    cout << boolalpha;
+
+    cout << deque.insertLast(1) << endl;
+    cout << deque.insertLast(2) << endl;
+    cout << deque.insertFront(3) << endl;
+    cout << deque.insertFront(4) << endl;
+
+    cout << deque.getRear() << endl;
+    cout << deque.isFull() << endl;
+
+    cout << deque.deleteLast() << endl;
+    cout << deque.insertFront(4) << endl;
+
+    cout << deque.getFront() << endl;
+
+    return 0;
+}
