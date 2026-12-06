@@ -3,7 +3,7 @@
 #include <vector>
 using namespace std;
 
-class MyCircularDeque {
+class MyCircularQueue {
 private:
     vector<int> data;
     int capacity;
@@ -12,7 +12,7 @@ private:
     int count;
 
 public:
-    MyCircularDeque(int k) {
+    MyCircularQueue(int k) {
         capacity = k;
         data.resize(k);
         front = 0;
@@ -20,48 +20,21 @@ public:
         count = 0;
     }
 
-    // Додавання елемента на початок
-    bool insertFront(int value) {
+    // Додавання елемента в чергу
+    bool enQueue(int value) {
         if (isFull()) {
             return false;
         }
 
-        if (isEmpty()) {
-            front = 0;
-            rear = 0;
-        }
-        else {
-            front = (front - 1 + capacity) % capacity;
-        }
-
-        data[front] = value;
-        count++;
-
-        return true;
-    }
-
-    // Додавання елемента в кінець
-    bool insertLast(int value) {
-        if (isFull()) {
-            return false;
-        }
-
-        if (isEmpty()) {
-            front = 0;
-            rear = 0;
-        }
-        else {
-            rear = (rear + 1) % capacity;
-        }
-
+        rear = (rear + 1) % capacity;
         data[rear] = value;
         count++;
 
         return true;
     }
 
-    // Видалення елемента з початку
-    bool deleteFront() {
+    // Видалення першого елемента
+    bool deQueue() {
         if (isEmpty()) {
             return false;
         }
@@ -77,25 +50,8 @@ public:
         return true;
     }
 
-    // Видалення елемента з кінця
-    bool deleteLast() {
-        if (isEmpty()) {
-            return false;
-        }
-
-        rear = (rear - 1 + capacity) % capacity;
-        count--;
-
-        if (isEmpty()) {
-            front = 0;
-            rear = -1;
-        }
-
-        return true;
-    }
-
     // Отримання першого елемента
-    int getFront() {
+    int Front() {
         if (isEmpty()) {
             return -1;
         }
@@ -104,7 +60,7 @@ public:
     }
 
     // Отримання останнього елемента
-    int getRear() {
+    int Rear() {
         if (isEmpty()) {
             return -1;
         }
@@ -124,22 +80,23 @@ public:
 };
 
 int main() {
-    MyCircularDeque deque(3);
+    MyCircularQueue queue(3);
 
     cout << boolalpha;
 
-    cout << deque.insertLast(1) << endl;
-    cout << deque.insertLast(2) << endl;
-    cout << deque.insertFront(3) << endl;
-    cout << deque.insertFront(4) << endl;
+    cout << queue.enQueue(1) << endl;
+    cout << queue.enQueue(2) << endl;
+    cout << queue.enQueue(3) << endl;
+    cout << queue.enQueue(4) << endl;
 
-    cout << deque.getRear() << endl;
-    cout << deque.isFull() << endl;
+    cout << queue.Rear() << endl;
+    cout << queue.isFull() << endl;
 
-    cout << deque.deleteLast() << endl;
-    cout << deque.insertFront(4) << endl;
+    cout << queue.deQueue() << endl;
+    cout << queue.enQueue(4) << endl;
 
-    cout << deque.getFront() << endl;
+    cout << queue.Rear() << endl;
 
     return 0;
 }
+
